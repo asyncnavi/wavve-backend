@@ -1,14 +1,22 @@
 import Config
 
+# Load environment variables from .env file in development
+# This allows easy switching between environments using mix env.dev, mix env.prod, etc.
+if File.exists?(".env") and Code.ensure_loaded?(Dotenvy) do
+  Dotenvy.source!(".env")
+end
+
 # Configure your database
+# Uses DATABASE_URL if available, otherwise falls back to individual variables
 config :wavve_backend, WavveBackend.Repo,
-  username: "postgres",
-  password: "postgres",
-  hostname: "localhost",
-  database: "wavve_backend_dev",
+  url: System.get_env("DATABASE_URL"),
+  username: System.get_env("DB_USERNAME") || "postgres",
+  password: System.get_env("DB_PASSWORD") || "postgres",
+  hostname: System.get_env("DB_HOSTNAME") || "localhost",
+  database: System.get_env("DB_NAME") || "wavve_backend_dev",
   stacktrace: true,
   show_sensitive_data_on_connection_error: true,
-  pool_size: 10
+  pool_size: String.to_integer(System.get_env("POOL_SIZE") || "10")
 
 # For development, we disable any cache and enable
 # debugging and code reloading.
@@ -23,7 +31,9 @@ config :wavve_backend, WavveBackendWeb.Endpoint,
   check_origin: false,
   code_reloader: true,
   debug_errors: true,
-  secret_key_base: "i9g197bbJto75f6BRrzkNU9ekDt8cWMFRV4QfsDSRysGvXVdPygBZT4Py2zd9IqV",
+  secret_key_base:
+    System.get_env("SECRET_KEY_BASE") ||
+      "i9g197bbJto75f6BRrzkNU9ekDt8cWMFRV4QfsDSRysGvXVdPygBZT4Py2zd9IqV",
   watchers: []
 
 # ## SSL Support

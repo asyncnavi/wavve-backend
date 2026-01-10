@@ -5,8 +5,33 @@ defmodule WavveBackendWeb.Router do
     plug :accepts, ["json"]
   end
 
+  scope "/api/auth", WavveBackendWeb do
+    pipe_through :api
+
+    # Public authentication routes
+    post "/signup", AuthController, :signup
+    post "/verify-email", AuthController, :verify_email
+    post "/resend-otp", AuthController, :resend_otp
+    post "/login", AuthController, :login
+    post "/refresh", AuthController, :refresh
+  end
+
+  # Authenticated routes (add authentication middleware later)
+  scope "/api/auth", WavveBackendWeb do
+    pipe_through :api
+    # pipe_through :authenticated  # Add when auth middleware is ready
+
+    get "/me", AuthController, :show
+    post "/logout", AuthController, :logout
+    get "/sessions", AuthController, :list_sessions
+    post "/revoke-session/:id", AuthController, :revoke_session
+    post "/revoke-all-sessions", AuthController, :revoke_all_sessions
+  end
+
   scope "/api", WavveBackendWeb do
     pipe_through :api
+
+    # Other API routes will go here
   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development

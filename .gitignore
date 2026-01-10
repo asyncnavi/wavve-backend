@@ -25,3 +25,13 @@ erl_crash.dump
 # Ignore package tarball (built via "mix hex.build").
 wavve_backend-*.tar
 
+# Environment variables and secrets
+.env
+.env.*
+.env.local
+.env.backup
+*.env.backup
+
+# Keep ONLY the example template
+!.env.example
+.DS_Store

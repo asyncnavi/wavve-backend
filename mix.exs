@@ -51,7 +51,8 @@ defmodule WavveBackend.MixProject do
       {:gettext, "~> 0.26"},
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.2.0"},
-      {:bandit, "~> 1.5"}
+      {:bandit, "~> 1.5"},
+      {:dotenvy, "~> 0.8.0"}
     ]
   end
 
@@ -67,7 +68,10 @@ defmodule WavveBackend.MixProject do
       "ecto.setup": ["ecto.create", "ecto.migrate", "run priv/repo/seeds.exs"],
       "ecto.reset": ["ecto.drop", "ecto.setup"],
       test: ["ecto.create --quiet", "ecto.migrate --quiet", "test"],
-      precommit: ["compile --warning-as-errors", "deps.unlock --unused", "format", "test"]
+      precommit: ["compile --warning-as-errors", "deps.unlock --unused", "format", "test"],
+      "env.dev": ["cmd echo 'Switching to development environment' && cp .env.dev .env"],
+      "env.prod": ["cmd echo 'Switching to production environment' && cp .env.prod .env"],
+      "env.staging": ["cmd echo 'Switching to staging environment' && cp .env.staging .env"]
     ]
   end
 end
