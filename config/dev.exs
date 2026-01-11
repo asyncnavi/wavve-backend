@@ -10,10 +10,10 @@ end
 # Uses DATABASE_URL if available, otherwise falls back to individual variables
 config :wavve_backend, WavveBackend.Repo,
   url: System.get_env("DATABASE_URL"),
-  username: System.get_env("DB_USERNAME") || "postgres",
-  password: System.get_env("DB_PASSWORD") || "postgres",
-  hostname: System.get_env("DB_HOSTNAME") || "localhost",
-  database: System.get_env("DB_NAME") || "wavve_backend_dev",
+  username: System.get_env("DB_USERNAME"),
+  password: System.get_env("DB_PASSWORD"),
+  hostname: System.get_env("DB_HOSTNAME"),
+  database: System.get_env("DB_NAME"),
   stacktrace: true,
   show_sensitive_data_on_connection_error: true,
   pool_size: String.to_integer(System.get_env("POOL_SIZE") || "10")

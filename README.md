@@ -269,4 +269,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **Discussions**: Ask questions or share ideas
 - **Pull Requests**: Contribute code or documentation
 
-Built with Phoenix Framework and the Elixir community.
+Built with ❤️ using Phoenix Framework and Elixir.
